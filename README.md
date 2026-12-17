@@ -1,30 +1,22 @@
-#  Otobüs Rezervasyon Sistemi (C Programlama)
+# Otobüs rezervasyon sistemi
 
-Marmara Üniversitesi Bilgisayar Programcılığı bölümü için geliştirdiğim bu proje, temel C programlama prensiplerini kullanarak çalışan bir otobüs bilet otomasyonudur.
+C ile yazdığım bu terminal uygulamasında bir sefer seçip boş bir koltuğa yolcu kaydedebilir, rezervasyonları listeleyebilir ve iptal edebilirsiniz. Programı kapatıp açtığınızda koltukların doluluk bilgisi korunur.
 
-##  Projenin Amacı
+## Derleme
 
-Bu çalışma; dinamik veri yönetimi, dosya işlemleri ve algoritmik düşünme becerilerini pekiştirmek amacıyla tasarlanmıştır. Program, kullanıcıların terminal üzerinden koltuk seçimi yapabilmesine ve bu verilerin kalıcı olarak saklanmasına olanak tanır.
+GCC kurulu bir bilgisayarda depoyu indirin ve proje klasöründe terminal açın.
 
-##  Kullanılan Teknolojiler ve Yapılar
+```bash
+gcc -std=c11 -Wall -Wextra mainim2.c -o rezervasyon
+```
 
-- **Dil:** C
-- **Veri Depolama:** Kayıtların `rezervasyon_verileri.txt` dosyası üzerinde kalıcı olarak tutulması
-- **Modüler Yapı:** Fonksiyonların ve tanımlamaların `.h` (header) dosyalarıyla organize edilmesi
-- **Algoritmalar:** Koltuk doluluk kontrolü, yolcu kayıt ve veri sorgulama mantığı
+Windows PowerShell'de `.\rezervasyon.exe`, Linux'ta `./rezervasyon` çalıştırın.
 
-##  Öne Çıkan Özellikler
+## Kısa bir deneme
 
-- İnteraktif menü üzerinden otobüs seferlerini ve koltuk şemasını görüntüleme
-- Boş koltuklar için yeni yolcu kaydı oluşturma
-- Mevcut rezervasyonları dosya tabanlı sistem üzerinden otomatik güncelleme
-- Hatalı veri girişlerini engelleyen kontrol mekanizmaları
+1. **1** ile seferlere, **2** ile seçtiğiniz seferin koltuklarına bakın.
+2. **3** ile boş bir koltuk seçip örnek bir isim ve telefon girin.
+3. **0** ile çıkın. Aynı klasörden tekrar başlatıp **5** ile kaydı kontrol edin.
+4. **4** ile rezervasyon numarasını girerek kaydı iptal edin.
 
-##  Dosya Yapısı
-
-| Dosya | Açıklama |
-|---|---|
-| `mainim2.c` | Programın ana döngüsü ve temel mantığı |
-| `otobus_rezervasyon.h` | Gerekli kütüphaneler ve fonksiyon prototipleri |
-| `rezervasyon_verileri.txt` | Verilerin kalıcı olarak saklandığı veri deposu |
-| `PROJE RAPORU.pdf` | Projenin teknik detaylarını ve akış diyagramını içeren doküman |
+[Program](mainim2.c) sefer ve rezervasyon bilgilerini dizilerde tutuyor. [Başlık dosyası](otobus_rezervasyon.h) fonksiyon bildirimlerini içeriyor. Kayıtlar çalışma dizinindeki `rezervasyon_verileri.txt` dosyasına düz metin olarak yazılıyor. Denemelerde gerçek yolcu bilgisi kullanmayın.

@@ -209,9 +209,9 @@ void yeni_rezervasyon() {
     }
     
     printf("Yolcu Adi: ");
-    scanf(" %[^\n]", yolcu);
+    scanf(" %49[^\n]", yolcu);
     printf("Telefon: ");
-    scanf("%s", telefon);
+    scanf("%14s", telefon);
     
     rez_id[rezervasyon_sayisi] = rezervasyon_sayisi + 1;
     strcpy(rez_yolcu[rezervasyon_sayisi], yolcu);
@@ -237,7 +237,7 @@ void yeni_rezervasyon() {
 }
 
 void iptal_et() {
-    int id, i, j;
+    int id, i;
     int rez_index = -1;
     
     printf("\n\n");
@@ -357,8 +357,8 @@ void verileri_yukle() {
     
     for(i = 0; i < rezervasyon_sayisi; i++) {
         fscanf(dosya, "%d", &rez_id[i]);
-        fscanf(dosya, " %[^\n]", rez_yolcu[i]);
-        fscanf(dosya, "%s", rez_telefon[i]);
+        fscanf(dosya, " %49[^\n]", rez_yolcu[i]);
+        fscanf(dosya, "%14s", rez_telefon[i]);
         fscanf(dosya, "%d", &rez_otobus_id[i]);
         fscanf(dosya, "%d", &rez_koltuk_no[i]);
         fscanf(dosya, "%d", &rez_aktif[i]);
@@ -395,7 +395,14 @@ int main() {
         printf("                                                                 \n");
         printf("=================================================================\n");
         printf("\n  Seciminiz: ");
-        scanf("%d", &secim);
+        int sonuc = scanf("%d", &secim);
+        if (sonuc == EOF) break;
+        if (sonuc != 1) {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF) {}
+            printf("Hatali secim!\n");
+            continue;
+        }
         
         if(secim == 1) {
             otobus_listele();
